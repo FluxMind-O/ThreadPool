@@ -1,3 +1,0 @@
-/home/onemind/ThreadPool/build/CMakeFiles/threadpool.dir
-/home/onemind/ThreadPool/build/CMakeFiles/edit_cache.dir
-/home/onemind/ThreadPool/build/CMakeFiles/rebuild_cache.dir
