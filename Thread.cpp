@@ -30,8 +30,8 @@ ThreadPool::~ThreadPool(){
     condition.notify_all();
 
     for(auto& worker : workers){
-        if(worker.joinable()){  //对join()的保护
-            worker.join();  //等待线程完成任务后退出
+        if(worker.joinable()){   //对join()的保护
+            worker.join();   //等待线程完成任务后退出
         }
     }
 

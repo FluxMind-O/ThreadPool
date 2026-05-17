@@ -2,23 +2,27 @@
 #include<iostream>
 #include<string>
 
+int add(int a,int b){
+  std::this_thread::sleep_for(std::chrono::milliseconds(100));
+  return a+b;
+}
+
 int main(){
 
       ThreadPool pool(4);
-
-      for (int i = 0; i < 10; i++)
-      {
-        pool.enqueue([i]{
-            std::cout<<"任务"<<i<<"在线程"
-                     <<std::this_thread::get_id()<<"执行"<<std::endl;   //获取标识符
-            std::this_thread::sleep_for(std::chrono::milliseconds(2));  //当前线程休眠 2毫秒
-        });
-      }
-
-      std::this_thread::sleep_for(std::chrono::seconds(2)); //当前线程休眠 2秒
-      return 0;
       
-    
+      //提交多个任务并立刻要求结果
+      auto f1=pool.enqueue(add,1,2);
+      auto f2=pool.enqueue(add,3,4);
+      auto f3=pool.enqueue([](int x){return(x*x);},5);
+
+      //get()阻塞到准备好
+      std::cout<< "1+2="<< f1.get()<<std::endl;
+      std::cout<< "3+4="<< f2.get()<<std::endl;
+      std::cout<< "5*5="<< f3.get()<<std::endl;
+
+      return 0;
+     
     
 
 }
